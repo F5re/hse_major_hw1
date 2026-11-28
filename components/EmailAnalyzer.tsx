@@ -16,7 +16,6 @@ const riskCopy = {
 export function EmailAnalyzer() {
   const [text, setText] = useState("");
   const [useAI, setUseAI] = useState(false);
-  const [aiAccessToken, setAiAccessToken] = useState("");
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -38,7 +37,7 @@ export function EmailAnalyzer() {
     }
     setLoading(true);
     try {
-      const response = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: candidate, useAI, aiAccessToken: aiAccessToken || undefined }) });
+      const response = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: candidate, useAI }) });
       const body: unknown = await response.json();
       if (!response.ok) throw new Error(typeof body === "object" && body && "error" in body ? String(body.error) : "Не удалось выполнить проверку.");
       const parsed = analysisResultSchema.safeParse(body);
@@ -70,7 +69,6 @@ export function EmailAnalyzer() {
         <fieldset className={styles.mode}>
           <legend>Режим анализа</legend>
           <label><input type="checkbox" checked={useAI} onChange={(event) => setUseAI(event.target.checked)} /> <span><strong>Добавить анализ языковой моделью</strong><small>{useAI ? "Включено: текст будет передан настроенному внешнему AI-провайдеру. При ошибке сработают правила." : "Необязательно. Без него письмо проверяется только локальными правилами."}</small></span></label>
-          {useAI && <label className={styles.accessField} htmlFor="ai-access-token"><span>Код демонстрационного доступа <small>Оставьте пустым, если владелец стенда не выдавал код.</small></span><input id="ai-access-token" name="aiAccessToken" type="password" autoComplete="off" value={aiAccessToken} onChange={(event) => setAiAccessToken(event.target.value)} /></label>}
         </fieldset>
         <div className={styles.actions}><button type="button" className={styles.primary} onClick={() => void analyze()} disabled={loading}>{loading ? "Проверяем…" : result ? "Проверить ещё раз" : "Проверить письмо"}</button><button type="button" className={styles.secondary} onClick={clear} disabled={loading || (!text && !result)}>Очистить</button></div>
         <p id="input-error" ref={errorRef} tabIndex={-1} className={styles.error} aria-live="polite">{error}</p>

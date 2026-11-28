@@ -3,7 +3,7 @@ import { POST } from "@/app/api/analyze/route";
 import { resetRateLimitsForTests } from "@/lib/rate-limit";
 
 describe("POST /api/analyze", () => {
-  beforeEach(() => { resetRateLimitsForTests(); delete process.env.AI_API_KEY; delete process.env.AI_ACCESS_TOKEN; });
+  beforeEach(() => { resetRateLimitsForTests(); delete process.env.AI_API_KEY; });
 
   it("возвращает 400 для некорректного JSON", async () => {
     const response = await POST(new Request("http://localhost/api/analyze", { method: "POST", body: "{" }));

@@ -102,27 +102,6 @@
   color: var(--muted);
   line-height: 1.35;
 }
-.mode .accessField {
-  display: grid;
-  gap: 7px;
-  margin-top: 14px;
-  padding-left: 28px;
-  cursor: default;
-}
-.accessField input {
-  width: min(100%, 330px);
-  min-height: 40px;
-  border: 1px solid var(--border-strong);
-  border-radius: 5px;
-  padding: 7px 10px;
-  color: var(--text);
-  background: #fff;
-}
-.accessField input:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-  border-color: var(--accent);
-}
 .actions {
   display: flex;
   gap: 10px;

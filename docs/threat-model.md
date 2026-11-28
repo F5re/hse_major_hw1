@@ -41,7 +41,7 @@ flowchart LR
 | Asset | Why it matters | C/I/A |
 | --- | --- | --- |
 | Текст письма | Может содержать коммерческие и персональные данные | C, I |
-| `AI_API_KEY` и `AI_ACCESS_TOKEN` | Дают доступ к платному внешнему сервису | C, A |
+| `AI_API_KEY` | Даёт доступ к платному внешнему сервису | C, A |
 | Результат и рекомендации | Ошибка может привести к платежу или утечке доступа | I |
 | API/бюджет провайдера | Публичное злоупотребление создаёт расходы/отказ | A |
 | Код правил и lock-файл | Определяют воспроизводимость и доверие к результату | I |
@@ -81,7 +81,7 @@ flowchart LR
 | TM-001 | Prompt injection меняет AI verdict | Изолированный system prompt, один вызов без tools, Zod, проверка цитат, merge без понижения | Модель всё равно может дать неверное объяснение | Регулярные adversarial-тесты; показывать provenance каждого признака | High | Medium | High |
 | TM-002 | Утечка текста внешнему провайдеру | AI выключен по умолчанию; явное предупреждение; HTTPS; no logs/no store | Политика хранения зависит от выбранного провайдера | Выбирать договорного провайдера и документировать retention | Medium | High | High |
 | TM-003 | Кража API-ключа | Только server env, `server-only`, `.env*` ignored, нет `NEXT_PUBLIC_*` | Компрометация хостинга вне кода | Ограничить ключ по бюджету/проекту, ротация и billing alert | Low | High | Medium |
-| TM-004 | Массовое расходование AI | 5 запросов/мин/IP, optional `AI_ACCESS_TOKEN`, тайм-аут | In-memory/IP легко обходятся на serverless | Production KV/edge rate limit и обязательный access control | High | Medium | High |
+| TM-004 | Массовое расходование AI | 5 запросов/мин/IP, тайм-аут | In-memory/IP легко обходятся на serverless | Production KV/edge rate limit | High | Medium | High |
 | TM-005 | XSS через текст письма | JSX escaping, нет `dangerouslySetInnerHTML`, CSP, текстовые blockquote | CSP содержит style `unsafe-inline` для Next styles | Ужесточить style policy при изменении build pipeline | Low | High | Medium |
 | TM-006 | Ошибочный низкий риск | Ограничения в UI, объяснимость, rules не обещают безопасность | Эвристика имеет FN; отправитель/вложения не видны | Обязательная независимая проверка для платежей; расширять корпус | Medium | High | High |
 | TM-007 | DoS большим/частым вводом | 30 запросов/мин/IP, 30 KB precheck, 12 000 символов | Нет распределённого edge limit | Настроить Vercel Firewall/KV; следить за 429 и latency | Medium | Medium | Medium |

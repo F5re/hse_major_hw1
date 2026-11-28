@@ -25,9 +25,6 @@ export async function POST(request: Request) {
   const ruleResult = analyzeByRules(parsed.data.text);
   if (!parsed.data.useAI) return NextResponse.json(ruleResult, { headers: { "Cache-Control": "no-store" } });
 
-  if (process.env.AI_ACCESS_TOKEN && parsed.data.aiAccessToken !== process.env.AI_ACCESS_TOKEN) {
-    return NextResponse.json({ ...ruleResult, ai: { requested: true, used: false, notice: "Демонстрационный AI-режим защищён. Используется анализ по правилам." } }, { headers: { "Cache-Control": "no-store" } });
-  }
   const aiLimit = checkRateLimit(`ai:${key}`, 5);
   if (!aiLimit.allowed) return NextResponse.json({ ...ruleResult, ai: { requested: true, used: false, notice: "Лимит AI-запросов исчерпан. Используется анализ по правилам." } }, { headers: { "Cache-Control": "no-store", "Retry-After": String(aiLimit.retryAfter) } });
 

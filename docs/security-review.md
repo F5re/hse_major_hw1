@@ -13,7 +13,7 @@
 - **Location:** `lib/rate-limit.ts`, `app/api/analyze/route.ts`
 - **Evidence:** счётчики хранятся в `Map` процесса и ключуются по IP-заголовку.
 - **Impact:** serverless-инстансы и смена IP позволяют обходить лимит дорогого AI.
-- **Current mitigation:** отдельные лимиты 30 rules / 5 AI в минуту и optional `AI_ACCESS_TOKEN`.
+- **Current mitigation:** отдельные лимиты 30 rules / 5 AI в минуту.
 - **Production fix:** Vercel Firewall/KV rate limit, обязательный demo access code, бюджетный лимит и alert у провайдера.
 
 ### SEC-002 — Конфиденциальность у внешнего AI-провайдера
